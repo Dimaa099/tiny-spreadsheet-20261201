@@ -1,7 +1,7 @@
 import fs from'node:fs';
 const{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env;
 const e=v=>Array.isArray(v)&&v[0]?.[0]==='#';
-const R=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?)(?![\w.(])|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
+const R=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[A-Z]\$?[1-9]\d{0,2})?)(?![\w.(])|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
 function parse(s){const t=[];let m,i=0;R.lastIndex=0;
 while(R.lastIndex<s.length&&(m=R.exec(s)))t.push(m);
 const op=v=>t[i]?.[5]===v;
@@ -21,7 +21,7 @@ const ci=new Set();
 for(const f of fs){const sn=new Set([f]),st=[...f.d];while(st.length){const w2=st.pop();if(w2===f){ci.add(f);break}if(!sn.has(w2)){sn.add(w2);st.push(...w2.d)}}}
 const fi=x=>isFinite(x)?x:['#NUM!'];
 const cv=(c,r)=>{const x=at.get(r*32+c);if(!x)return null;if(!x.f||ci.has(x))return x.f?['#CIRC!']:x.v;if(x.v===undefined&&(x.v=ev(x.a))===null)x.v=0;return x.v};
-const NT=/^ *([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?) *(%?) *$/;
+const NT=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
 const tN=v=>{if(typeof v=='number')return v;if(v==null)return 0;if(e(v))return v;if(typeof v=='boolean')return+v;const m=NT.exec(v);return m?+m[1]/(m[2]==='%'?100:1):['#VALUE!']};
 const tT=v=>typeof v=='string'?v:v===null?'':e(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):''+Number(v.toPrecision(15));
 const tB=v=>{if(typeof v=='boolean')return v;if(e(v))return v;if(v===null)return false;if(typeof v=='number')return v!==0;return{TRUE:true,FALSE:false}[v.toUpperCase()]??['#VALUE!']};
